@@ -1,5 +1,6 @@
 // src/components/layout/Navbar.jsx
 import React, { useState } from "react";
+<<<<<<< HEAD
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -22,6 +23,26 @@ const Navbar = () => {
         setIsOpen(false);
       }
     }
+=======
+import { Link, useLocation } from "react-router-dom";
+
+const Navbar = () => {
+  const [isOpen, setIsOpen] = useState(false);
+  const location = useLocation();
+
+  const navLinks = [
+    { name: "Services", href: "/services" },
+    { name: "About", href: "/about" },
+    { name: "Blog", href: "/blog" },
+    { name: "FAQs", href: "/faq" },
+    { name: "Contact", href: "/contact" },
+  ];
+
+  const isActive = (href) => {
+    if (href === "/" && location.pathname === "/") return true;
+    if (href !== "/" && location.pathname.startsWith(href)) return true;
+    return false;
+>>>>>>> a9c310c (added new file)
   };
 
   return (
@@ -30,6 +51,7 @@ const Navbar = () => {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between h-16">
             <div className="flex items-center">
+<<<<<<< HEAD
               <a
                 href="#"
                 className="flex-shrink-0 flex items-center"
@@ -37,10 +59,19 @@ const Navbar = () => {
               >
                 <img src="/codeitLogo.png" alt="Logo" className="h-8" />
               </a>
+=======
+              <Link
+                to="/"
+                className="flex-shrink-0 flex items-center"
+              >
+                <img src="/codeitLogo.png" alt="Logo" className="h-8" />
+              </Link>
+>>>>>>> a9c310c (added new file)
             </div>
             <div className="hidden md:block">
               <div className="ml-10 flex items-baseline space-x-4">
                 {navLinks.map((link) => (
+<<<<<<< HEAD
                   <a
                     key={link.name}
                     href={link.href}
@@ -49,6 +80,19 @@ const Navbar = () => {
                   >
                     {link.name}
                   </a>
+=======
+                  <Link
+                    key={link.name}
+                    to={link.href}
+                    className={`px-3 py-2 rounded-md text-sm font-medium transition-colors ${
+                      isActive(link.href)
+                        ? "text-[rgb(var(--color-text-main))] bg-[rgb(var(--color-surface))/0.8]"
+                        : "text-[rgb(var(--color-text-secondary))] hover:text-[rgb(var(--color-text-main))]"
+                    }`}
+                  >
+                    {link.name}
+                  </Link>
+>>>>>>> a9c310c (added new file)
                 ))}
               </div>
             </div>
@@ -56,7 +100,11 @@ const Navbar = () => {
               <button
                 onClick={() => setIsOpen(!isOpen)}
                 type="button"
+<<<<<<< HEAD
                 className="bg-[rgb(var(--color-surface))] inline-flex items-center justify-center p-2 rounded-md text-[rgb(var(--color-text-secondary))] hover:text-[rgb(var(--color-text-main))] focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-[rgb(var(--color-background))] focus:ring-[rgb(var(--color-primary))]"
+=======
+                className="bg-[rgb(var(--color-surface))] inline-flex items-center justify-center p-2 rounded-md text-[rgb(var(--color-secondary))] hover:text-[rgb(var(--color-text-main))] focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-[rgb(var(--color-background))] focus:ring-[rgb(var(--color-primary))]"
+>>>>>>> a9c310c (added new file)
                 aria-controls="mobile-menu"
                 aria-expanded="false"
               >
@@ -103,6 +151,7 @@ const Navbar = () => {
           <div className="md:hidden" id="mobile-menu">
             <div className="px-2 pt-2 pb-3 space-y-1 sm:px-3">
               {navLinks.map((link) => (
+<<<<<<< HEAD
                 <a
                   key={link.name}
                   href={link.href}
@@ -111,6 +160,20 @@ const Navbar = () => {
                 >
                   {link.name}
                 </a>
+=======
+                <Link
+                  key={link.name}
+                  to={link.href}
+                  onClick={() => setIsOpen(false)}
+                  className={`block px-3 py-2 rounded-md text-base font-medium transition-colors ${
+                    isActive(link.href)
+                      ? "text-[rgb(var(--color-text-main))] bg-[rgb(var(--color-surface))/0.8]"
+                      : "text-[rgb(var(--color-text-secondary))] hover:bg-[rgb(var(--color-surface))/0.8] hover:text-[rgb(var(--color-text-main))]"
+                  }`}
+                >
+                  {link.name}
+                </Link>
+>>>>>>> a9c310c (added new file)
               ))}
             </div>
           </div>

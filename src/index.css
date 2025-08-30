@@ -3,6 +3,39 @@
 @tailwind components;
 @tailwind utilities;
 
+<<<<<<< HEAD
+=======
+@keyframes marquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(calc(-100% - 6rem));
+  }
+}
+
+@keyframes marquee2 {
+  0% {
+    transform: translateX(calc(100% + 6rem));
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+
+.animate-marquee {
+  animation: marquee 45s linear infinite;
+  will-change: transform;
+  animation-delay: -22.5s;
+}
+
+.animate-marquee2 {
+  animation: marquee2 45s linear infinite;
+  will-change: transform;
+  animation-delay: -22.5s;
+}
+
+>>>>>>> a9c310c (added new file)
 
 @layer base {
   :root { /* Or :root.dark if using class-based dark mode */

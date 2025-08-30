@@ -1,5 +1,9 @@
 import React from 'react';
 import ReactDOM from 'react-dom/client';
+<<<<<<< HEAD
+=======
+import { BrowserRouter } from 'react-router-dom';
+>>>>>>> a9c310c (added new file)
 import './index.css';
 import App from './App';
 import reportWebVitals from './reportWebVitals';
@@ -7,7 +11,13 @@ import reportWebVitals from './reportWebVitals';
 const root = ReactDOM.createRoot(document.getElementById('root'));
 root.render(
   <React.StrictMode>
+<<<<<<< HEAD
     <App />
+=======
+    <BrowserRouter>
+      <App />
+    </BrowserRouter>
+>>>>>>> a9c310c (added new file)
   </React.StrictMode>
 );
 
